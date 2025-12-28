@@ -1,0 +1,14 @@
+name: Setup tfenv
+description: Setup tfenv and install a specific Terraform version
+
+runs:
+  using: composite
+  steps:
+    - name: Install tfenv and add it to working path
+      run: | 
+        git clone https://github.com/tfutils/tfenv.git  $GITHUB_WORKSPACE/.tfenv
+        echo "$GITHUB_WORKSPACE/.tfenv/bin" >> $GITHUB_PATH
+        chmod +x $GITHUB_WORKSPACE/.tfenv/bin/tfenv
+      shell: bash
+      env:
+        GITHUB_WORKSPACE: ${{ github.workspace }}

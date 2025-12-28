@@ -1,0 +1,14 @@
+name: Setup tgenv
+description: Setup tgenv and install a specific Terragrunt version
+
+runs:
+  using: composite
+  steps:
+    - name: Install tgenv and add it to working path
+      run: |
+        git clone https://github.com/tgenv/tgenv.git  $GITHUB_WORKSPACE/.tgenv
+        echo "$GITHUB_WORKSPACE/.tgenv/bin" >> $GITHUB_PATH
+        chmod +x $GITHUB_WORKSPACE/.tgenv/bin/tgenv
+      shell: bash
+      env:
+        GITHUB_WORKSPACE: ${{ github.workspace }}
